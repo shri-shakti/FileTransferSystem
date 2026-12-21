@@ -1,13 +1,23 @@
 #include <iostream>
 #include <string>
 #include <sstream>
+#include <cstdlib>
 #include "Client.h"
+
+void clearScreen() {
+#ifdef _WIN32
+    std::system("cls");
+#else
+    std::system("clear");
+#endif
+}
 
 void printUsage() {
     std::cout << "\nAvailable Commands:\n";
     std::cout << "  list                 - View all files stored on the server\n";
     std::cout << "  upload <filepath>    - Upload a local file to the server\n";
     std::cout << "  download <filename>  - Download a file from the server\n";
+    std::cout << "  clear                - Clear the terminal screen\n";
     std::cout << "  help                 - Show this help menu\n";
     std::cout << "  exit                 - Disconnect and exit\n\n";
 }
@@ -64,6 +74,9 @@ int main(int argc, char* argv[]) {
             } else {
                 client.downloadFile(remoteFilename, localSavePath);
             }
+        }
+        else if (cmd == "clear") {
+            clearScreen();
         }
         else if (cmd == "help") {
             printUsage();
